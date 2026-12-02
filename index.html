@@ -1,0 +1,504 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Разбор генераций Глагола</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Wix+Madefor+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: one working column — guide + summary on top, then a case per section; each Tune slide is a card with its notes underneath, references fold out below the case. */
+:root{
+  --bg:#f4f5f1; --surface:#ffffff; --fg:#17231d; --muted:#5d6a62; --line:#dde2da;
+  --accent:#1f4a3a; --accent-soft:#d8ecc4; --accent-fg:#ffffff;
+  --sev-blocker:#c2410c; --sev-blocker-soft:#fde8dc;
+  --sev-fix:#a16207; --sev-fix-soft:#fbf0cf;
+  --sev-minor:#4b5d73; --sev-minor-soft:#e3e9f1;
+  --ok:#2f7a3d; --ok-soft:#dcefd9;
+  --display:"Wix Madefor Display", "Helvetica Neue", Arial, sans-serif;
+  --text:"Wix Madefor Text", "Helvetica Neue", Arial, sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --surface:#1b2420; --fg:#e8eee9; --muted:#9aa89f; --line:#2d3a33;
+  --accent:#a9d98a; --accent-soft:#25392c; --accent-fg:#10201a;
+  --sev-blocker:#ff9a66; --sev-blocker-soft:#3b231a;
+  --sev-fix:#e8c25a; --sev-fix-soft:#352d17;
+  --sev-minor:#a9bbd2; --sev-minor-soft:#232c38;
+  --ok:#8fd49b; --ok-soft:#1f3324; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#121815; --surface:#1b2420; --fg:#e8eee9; --muted:#9aa89f; --line:#2d3a33;
+  --accent:#a9d98a; --accent-soft:#25392c; --accent-fg:#10201a;
+  --sev-blocker:#ff9a66; --sev-blocker-soft:#3b231a;
+  --sev-fix:#e8c25a; --sev-fix-soft:#352d17;
+  --sev-minor:#a9bbd2; --sev-minor-soft:#232c38;
+  --ok:#8fd49b; --ok-soft:#1f3324; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+h1{font-size:clamp(28px,4vw,40px);font-weight:600}
+h2{font-size:24px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+.lead{color:var(--muted);max-width:68ch;margin-top:8px}
+.label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.status{font-size:13px;color:var(--muted)}
+.status.warn{color:var(--sev-blocker)}
+
+/* guide */
+.guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.guide{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:14px;align-content:start;min-width:0}
+.formula{font-family:var(--display);font-size:18px;line-height:1.45}
+.formula b{background:var(--accent-soft);color:var(--fg);padding:1px 6px;border-radius:6px;font-weight:600}
+.ex{display:grid;gap:6px;padding:12px 14px;border-radius:10px;font-size:14px}
+.ex.bad{background:var(--sev-blocker-soft)}
+.ex.good{background:var(--ok-soft)}
+.ex .label{color:inherit;opacity:.75}
+.layers{display:grid;gap:0;font-size:14px}
+.layers .row{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.layers .row:first-child{border-top:0}
+.layers .who{color:var(--muted);text-align:right}
+@media (max-width:520px){.layers .row{grid-template-columns:1fr}.layers .who{text-align:left}}
+.sevs{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+
+/* summary */
+.summary{display:grid;gap:14px}
+.sumhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;border-top:1px solid var(--line);font-size:14px}
+thead th{border-top:0;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:center;width:90px}
+td.n.zero{color:var(--line)}
+tr.total td{font-weight:600}
+
+/* chips & buttons */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip.blocker{background:var(--sev-blocker-soft);color:var(--sev-blocker)}
+.chip.fix{background:var(--sev-fix-soft);color:var(--sev-fix)}
+.chip.minor{background:var(--sev-minor-soft);color:var(--sev-minor)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.layer{background:var(--accent-soft);color:var(--fg)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px}
+button:hover{border-color:var(--muted)}
+button:focus-visible,textarea:focus-visible,img:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button.ghost{border-color:transparent;background:transparent;color:var(--muted);padding:4px 8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{padding:5px 11px;font-size:13px;border-radius:999px}
+.pick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+
+/* cases */
+.case{display:grid;gap:18px}
+.casehead{display:grid;gap:6px}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.slide{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;align-content:start;min-width:0}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in;background:var(--line)}
+.slide .body{padding:14px;display:grid;gap:12px}
+.slide .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slide .match{font-size:12.5px;color:var(--muted)}
+.notes{display:grid;gap:10px}
+.note{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px}
+.note .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.note .meta .del{margin-left:auto}
+.note .k{color:var(--muted)}
+.form{display:grid;gap:10px;padding-top:4px;border-top:1px dashed var(--line)}
+textarea{font:inherit;font-size:14px;width:100%;box-sizing:border-box;resize:vertical;min-height:56px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+details.refs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px}
+details.refs summary{cursor:pointer;font-weight:600}
+.refgroup{display:grid;gap:8px;margin-top:14px}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.refgrid figure{margin:0;display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+.refgrid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.waiting{color:var(--muted);font-size:14px}
+.lightbox{position:fixed;inset:0;background:rgba(10,14,12,.86);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:50;cursor:zoom-out}
+.lightbox img{max-width:min(1400px,100%);max-height:100%;border-radius:8px}
+.static .form{display:none}
+.vanya{display:grid;gap:18px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.vgrid{grid-template-columns:1fr}}
+.vlist{margin:0;padding-left:20px;display:grid;gap:12px;font-size:14px}
+ul.vlist{list-style:none;padding-left:0}
+ul.vlist li{display:flex;gap:10px;align-items:baseline}
+ul.vlist .chip{flex:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:60}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="label">Глагол · спейс презентаций в Tune</p>
+    <h1>Разбор генераций</h1>
+    <p class="lead">Прогоны брифов Андрея через спейс презентаций Tune. Под каждым слайдом — замечания: одно замечание — одна проблема. Сводка считает, какой слой ломается чаще.</p>
+  </header>
+
+  <section class="guide" aria-label="Как писать замечание">
+    <div class="panel">
+      <h2>Как писать замечание</h2>
+      <p class="formula"><b>Слой</b> · Вижу: что на слайде · Должно быть: как правильно · <b>Важность</b></p>
+      <p class="status">«Должно быть» проще всего писать через эталон: «как у Андрея, слайд 4» или «шаблон №37». Если не знаешь, как правильно, напиши «не знаю, но точно не так» — это тоже информация.</p>
+      <div class="ex bad">
+        <span class="label">Так не надо</span>
+        <span>«Второй слайд скучный, вообще не то».</span>
+      </div>
+      <div class="ex good">
+        <span class="label">Так надо</span>
+        <span><b>Выбор шаблона</b> · Вижу: шесть задач из речи сжаты в две тонкие строки, текст мелкий, половина слайда пустая. Должно быть: сетка карточек с задачами крупным текстом, как у Андрея на слайде 4. · <b>Заметно</b></span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Пять слоёв</h2>
+      <div class="layers" id="layerGuide"></div>
+      <div class="sevs" id="sevGuide"></div>
+      <p class="status">Процесс (долго думает, нельзя загрузить файл, нет drag-and-drop) — не про слайд. Это пишем в tune-замечания.md.</p>
+    </div>
+  </section>
+
+  <section class="summary" aria-label="Сводка">
+    <div class="sumhead">
+      <div>
+        <h2>Сводка</h2>
+        <p class="status" id="dbStatus">Подключаю сохранение…</p>
+      </div>
+      <div class="actions">
+        <button id="copyAll" type="button">Скопировать все замечания</button>
+        <button id="copyVanya" type="button" class="primary">Скопировать для Вани</button>
+      </div>
+    </div>
+    <div class="tablewrap"><table id="sumTable"></table></div>
+  </section>
+
+  <section class="vanya" aria-label="Для Вани">
+    <div>
+      <h2>Для Вани: продукт и вопросы</h2>
+      <p class="lead">Собрано по тестам 1 декабря. Главный вывод: когда план поправлен по номерам шаблонов, Tune собирает близко к системе. Но на 4 слайдах из 5 он не берёт готовый компонент из Storybook, а рисует свою версию.</p>
+    </div>
+    <div class="vgrid">
+      <div class="panel">
+        <h3>Вопросы</h3>
+        <ol class="vlist">
+          <li><b>Генерация собирает слайд из компонента Storybook или рисует разметку заново по его мотивам?</b> Пример: шаблон 49 «спикер» в Storybook почти совпадает с PowerPoint (фото панелью в край, метка, теги, имя, лид, QR). А слайд, сгенерированный «по шаблону 49», другой: фото в скруглённой карточке с полями, белый фон вместо #F6F6F6, текстовый блок ниже на дюйм. Так же со слайдом с эмодзи, тёмно-зелёной рамкой 107/108 и вариантами с рыжими акцентами.</li>
+          <li><b>Какие из 163 шаблонов Editable, а какие Planned?</b> Вариант 112 «Продуктовый подход в выступлениях» — ровно наш слайд о принципах, но он Planned. Может ли генерация брать Planned? Если нет, варианты дизайнера 101–163 стоит переводить в Editable первыми.</li>
+          <li><b>Где у компонента описано, когда его брать?</b> DESIGN.md в Tune нет, генерация видит только Storybook. Нужно поле «когда использовать» по смыслу (для 111/112: «принципы, подход, три тезиса с пояснениями») и пометка, какие элементы можно убрать (стикеры-метрики в 112).</li>
+          <li><b>Почему шаблон 48 в Storybook отличается от исходника?</b> В PowerPoint текст стоит прямо на фото, в Storybook — в чёрной карточке белым, стрелки навигации почти не видны.</li>
+          <li><b>Кегли в компонентах.</b> На тёмно-зелёной рамке 107/108 подзаголовок не того кегля, что в PPTX. Рендер LibreOffice тоже местами подменяет начертания, но это некритично.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Продукт</h3>
+        <ul class="vlist">
+          <li><span class="chip blocker">Блокер</span> Загрузка PDF в чат не работает, только вставка текста.</li>
+          <li><span class="chip blocker">Блокер</span> Лимит 12 000 знаков на сообщение. Расшифровка 14 минут речи — 16 тыс. знаков, часового вебинара — 54 тыс. Нужно прикрепление .txt/.md/.pdf или лимит от 60 тыс.</li>
+          <li><span class="chip fix">Уточнить</span> Не скачивается готовая презентация. Так задумано?</li>
+          <li><span class="chip fix">UX</span> На большой презентации генерация думает долго. Шаг плана перед сборкой помогает: ошибки смысла видны в тексте, до вёрстки.</li>
+          <li><span class="chip minor">UX</span> После нажатия New непонятно, началась ли сборка.</li>
+          <li><span class="chip minor">UX</span> Нет drag-and-drop файлов в чат.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="status">Ниже — разметка по слайдам. Замечания по вёрстке собирает кнопка «Скопировать для Вани» в сводке.</p>
+  </section>
+
+  <div id="cases" style="display:grid;gap:48px"></div>
+</div>
+
+<script>window.STATIC_NOTES=[{"case": "c02", "layer": "content", "seen": "Tune сам придумал заголовки карточек (в исходном тексте их не было) и переписал текст карточек. «Система 1» стала мелкой подписью ~10 pt.", "sev": "minor", "should": "Решить, можно ли агенту менять текст спикера. Если можно, пусть отмечает, что изменил. По смыслу заголовки неплохие.", "slide": 1, "ts": 1796150000005, "id": "c02-1-content-heads"}, {"case": "c02", "layer": "render", "seen": "Заголовки карточек «Автоматическая реакция» и «Сознательное усилие» набраны примерно 20 pt обычным начертанием. Такого сочетания для заголовка в шкале нет: 20 pt Regular есть только у лида спикера.", "sev": "fix", "should": "Заголовок в карточке — SemiBold: h3 16 pt или card-title 12 pt (DESIGN.md §3.2), в вариантах дизайнера 14–15 pt. У агента «Система 1» SemiBold 16 pt.", "slide": 1, "ts": 1796150000003, "id": "c02-1-render-cardhead"}, {"case": "c02", "layer": "render", "seen": "Бровь (метка раздела) собрана не по системе: стоит на y≈1,04 in и прилипла к заголовку (зазор ~0,22 in, у агента ~0,5). Чёрная вместо рыжей, с заглавной буквы.", "sev": "fix", "should": "DESIGN.md §6.2 и §3.3: метка всегда на одном месте (0,45; 0,39), 10 pt, #FF5C00, строчными: «работа с вниманием». Как у старого агента.", "slide": 1, "ts": 1796150000001, "id": "c02-1-render-label"}, {"case": "c02", "layer": "render", "seen": "Внутри карточки зазор между заголовком и текстом (~0,35 in) равен полю карточки (~0,35 in). Из-за этого заголовок и текст читаются разными блоками. Само поле вдвое больше стандартного.", "sev": "fix", "should": "Правило вложенных отступов (DESIGN.md §4.1): поле карточки 0,17 in со всех сторон, заголовок → текст 0,10–0,12 in, всегда меньше поля.", "slide": 1, "ts": 1796150000004, "id": "c02-1-render-spacing"}, {"case": "c02", "layer": "render", "seen": "Заголовок того же кегля (36 pt), но на ~0,18 in ниже, чем у агента: съехал вниз вместе с бровью.", "sev": "minor", "should": "Поле заголовка контентного слайда на y = 0,93 in (DESIGN.md §4), независимо от брови.", "slide": 1, "ts": 1796150000002, "id": "c02-1-render-title"}, {"case": "c02", "layer": "template", "seen": "Подзаголовок (Канеман) мельче, чем у агента: ~10 pt против 12. По базовой шкале 10 pt как раз верно (body), а агент взял 12 pt из варианта дизайнера №101.", "sev": "minor", "should": "Определиться, какая шкала правильная для такого слайда: базовая (10 pt) или вариант 101 (12 pt). Сейчас в DESIGN.md допустимы обе.", "slide": 1, "ts": 1796150000006, "id": "c02-1-template-subtitle"}, {"case": "c03", "layer": "content", "seen": "Главный акцент слайда — «10+ лет» на ярко-зелёной плашке.", "sev": "fix", "should": "Акцент на том, кто Андрей и с кем работал, а стаж — второстепенной строкой.", "slide": 1, "ts": 1796140000003, "id": "c03-1-content"}, {"case": "c03", "layer": "render", "seen": "На всех 5 слайдах нет колонтитула и стрелок навигации, хотя в шаблоне они заложены.", "sev": "fix", "should": "Колонтитул и стрелки, как в шаблоне. Как минимум на заголовочных слайдах.", "slide": 1, "ts": 1796140000004, "id": "c03-1-render-footer"}, {"case": "c03", "layer": "structure", "seen": "Нет открывающего слайда «Установочная встреча · курс по выступлениям»: название курса ушло в мелкую надпись над именем тренера.", "sev": "fix", "should": "Сначала отдельный титульный слайд курса, потом слайд с тренером, как у Андрея (слайд 1 → слайд 2). Оговорка: фрагмент начинался с 1:37, вступления в нём не было.", "slide": 1, "ts": 1796140000001, "id": "c03-1-structure"}, {"case": "c03", "layer": "template", "seen": "Все 5 слайдов в зелёной гамме. Непонятно, почему Tune выбирает зелёный и по какому правилу.", "sev": "fix", "should": "Понятное правило, когда слайд белый, когда светло-зелёный, когда тёмный. Нужно найти, где это решается: в DESIGN.md или в самом Tune.", "slide": 1, "ts": 1796140000005, "id": "c03-1-template-color"}, {"case": "c03", "layer": "template", "seen": "Tune не понял, что это слайд-представление тренера: имя, одна строка и плашка, без фото и фактов.", "sev": "fix", "should": "Шаблон «тренер курса», как у Андрея на слайде 2: фото, теги (старший тренер, подготовка C-level), список, кого готовил.", "slide": 1, "ts": 1796140000002, "id": "c03-1-template"}, {"case": "c03", "layer": "meaning", "seen": "Из речи вытащено «Выступление решает задачу» с двумя строками «Новая стратегия / Новая идея» и придуманной подписью «В фокусе курса». Непонятно, почему агент собрал слайд именно так.", "sev": "fix", "should": "Как у Андрея на слайде 4: «Помогаю решать сложные коммуникационные задачи» и шесть задач. Вопрос к шагу «расшифровка → план слайдов»: как агент решает, о чём будет слайд.", "slide": 2, "ts": 1796140000006, "id": "c03-2-meaning"}, {"case": "c03", "layer": "render", "seen": "Текст в строках очень мелкий. Строки висят посреди слайда, непонятно, к чему выровнены: ни по верху, ни по низу. Та же проблема с карточками на слайде 4.", "sev": "fix", "should": "Читаемый размер текста и понятное выравнивание по сетке шаблона.", "slide": 2, "ts": 1796140000007, "id": "c03-2-render"}, {"case": "c03", "layer": "template", "seen": "Акцентный слайд по смыслу верный («Выступать так, чтобы люди действовали»), но сухой: просто текст на тёмно-зелёном фоне.", "sev": "minor", "should": "Эмоциональный акцент, как у Андрея на слайде 3: «Учу взрослых выступать» с эмодзи.", "slide": 3, "ts": 1796140000008, "id": "c03-3-template"}, {"case": "c03", "layer": "content", "seen": "Заголовок «Три принципа продуктового подхода» слабый.", "sev": "minor", "should": "Как у Андрея на слайде 6: «Основные принципы» над заголовком «Продуктовый подход в выступлениях».", "slide": 4, "ts": 1796140000009, "id": "c03-4-content"}, {"case": "c03", "layer": "template", "seen": "У карточек нумерация 01, 02, 03. Непонятно, откуда она: есть ли такая в шаблоне.", "sev": "minor", "should": "Нумерация только там, где порядок важен. Проверить, есть ли она в шаблоне.", "slide": 4, "ts": 1796140000010, "id": "c03-4-template"}, {"case": "c03", "layer": "meaning", "seen": "Заголовок «Три встречи» вместо программы курса. «80+ приёмов в карточках спикера» вынесено отдельно, как будто это про весь курс.", "sev": "fix", "should": "«Программа курса» по неделям: 1 — фреймворк подготовки, 2 — структура, 3 — внимание и вовлечение, и карточки спикера внутри третьей недели. Как у Андрея на слайдах 7–9.", "slide": 5, "ts": 1796140000011, "id": "c03-5-meaning"}, {"case": "c03b", "layer": "render", "seen": "В плане стоит шаблон 49 «спикер», но готовый компонент из Storybook не взят: слайд собран «по мотивам». Близко к правде, но весь текст ниже и отступы между блоками другие.", "sev": "fix", "should": "Взять компонент 49 из Storybook один в один и только подставить текст: метка на 0,39 in, теги, имя, лид.", "slide": 1, "ts": 1796160000001, "id": "c03b-1-render-nocomponent"}, {"case": "c03b", "layer": "render", "seen": "Фото (заглушка) в скруглённой карточке с полями. Так фото в системе не ставится.", "sev": "fix", "should": "Фото либо на весь фон (шаблон 48), либо панелью справа в край, без скруглений (шаблон 49: 5,57 / 0 / 4,43 × 5,625).", "slide": 1, "ts": 1796160000002, "id": "c03b-1-render-photo"}, {"case": "c03b", "layer": "render", "seen": "В Storybook есть готовый слайд важной мысли с эмодзи и слайды с рыжими акцентами, но Tune их не взял, а собрал свой вариант: оранжевый фон и бабл.", "sev": "fix", "should": "Брать готовый компонент из Storybook по номеру из плана (59 или варианты 101–108).", "slide": 2, "ts": 1796160000004, "id": "c03b-2-render-nocomponent"}, {"case": "c03b", "layer": "template", "seen": "Подзаголовок на белой плашке-бабле. Так подзаголовок в системе не оформляется.", "sev": "minor", "should": "Подзаголовок обычным текстом под заголовком, как в шаблонах важной мысли.", "slide": 2, "ts": 1796160000003, "id": "c03b-2-template-bubble"}, {"case": "c03b", "layer": "render", "seen": "В Storybook такой слайд с тёмно-зелёной рамкой есть, но Tune собрал другой. К тому же в самом Storybook подзаголовок не того размера, что в PPTX. Заголовок в 3 строки, эмодзи нет.", "sev": "fix", "should": "Поправить кегль подзаголовка в Storybook по PPTX, потом брать компонент 107/108 как есть: эмодзи над заголовком, мысль в 2 строки.", "slide": 3, "ts": 1796160000005, "id": "c03b-3-render-storybook"}, {"case": "c03b", "layer": "template", "seen": "Нумерованный список строками выглядит скучно. Между заголовком и списком пустота, в заголовке висячий предлог «в».", "sev": "fix", "should": "В Storybook есть готовый слайд ровно на эту тему: вариант 112 «Продуктовый подход в выступлениях» с 3 карточками и стикерами-метриками. Без стикеров это вариант 111. Его статус в Storybook — Planned, а не Editable.", "slide": 4, "ts": 1796160000006, "id": "c03b-4-template-boring"}, {"case": "c03b", "layer": "template", "seen": "Ближе всего к правде, но скучно: ни одного цветового акцента. Серые карточки на белом фоне, «Неделя 1» серая.", "sev": "fix", "should": "Как собрал бы человек по шаблону 130/131: фон #F6F6F6, карточки белые, номер и строка формата рыжие. Андрей делал программу нарастанием на 3 слайдах (7–9).", "slide": 5, "ts": 1796160000007, "id": "c03b-5-template-accent"}];window.STATIC_DATE="02.12.2026";</script>
+<script>
+const LAYERS = [
+  {id:"meaning",  name:"Смысл",        what:"Слайд говорит не то, что в речи; главная мысль потерялась или искажена", who:"бриф, инструкция · Юля"},
+  {id:"structure",name:"Структура",    what:"Порядок, лишний или пропущенный слайд, одинаковые композиции подряд", who:"правила сценария · Юля"},
+  {id:"template", name:"Выбор шаблона",what:"Мысль верная, форма не та: строки вместо карточек, пустой слайд, акцент не там", who:"описания шаблонов · Юля + дизайнер"},
+  {id:"content",  name:"Текст и наполнение", what:"Длинно или мелко, не тот тон, нет фото, иконки, цифры", who:"лимиты, правила текста · Юля"},
+  {id:"render",   name:"Вёрстка",      what:"Не тот шрифт, отступы, текст вылез или обрезан, цвета не по шаблону", who:"рендер Tune · Ваня"}
+];
+const SEVS = [
+  {id:"blocker", name:"Блокер", what:"клиенту не покажешь"},
+  {id:"fix",     name:"Заметно", what:"придётся править руками"},
+  {id:"minor",   name:"Мелочь", what:"можно жить"}
+];
+const andreyN = i => i + 1;   // мини-PDF эталона начинается со слайда 2
+const agentN  = i => i + 4;   // мини-PDF старого агента начинается со слайда 5
+const range = (n, f) => Array.from({length:n}, (_, i) => f(i + 1));
+const CASES = [
+  {
+    id:"c03", title:"03 · Прогон 1: расшифровка → 5 слайдов",
+    input:"Фрагмент установочной встречи 1:37–5:20: кто тренер, чем помогает, три принципа, программа на три недели.",
+    tune:[
+      {img:"img/tune-c03-s1.jpg", match:"Андрей 2 · агент 5"},
+      {img:"img/tune-c03-s2.jpg", match:"Андрей 4 · агент 7"},
+      {img:"img/tune-c03-s3.jpg", match:"агент 8"},
+      {img:"img/tune-c03-s4.jpg", match:"Андрей 6 · агент 9"},
+      {img:"img/tune-c03-s5.jpg", match:"Андрей 7–9 · агент 10–12"}
+    ],
+    refs:[
+      {name:"Эталон Андрея", imgs: range(9, i => ({img:`img/ref-c03-andrey-${i}.jpg`, cap:`Андрей, слайд ${andreyN(i)}`}))},
+      {name:"Старый агент (Claude Code)", imgs: range(9, i => ({img:`img/ref-c03-agent-${i}.jpg`, cap:`Агент, слайд ${agentN(i)}`}))}
+    ]
+  },
+  {
+    id:"c03b", title:"03 · Прогон 2: сначала план, потом сборка",
+    input:"Тот же фрагмент 1:37–5:20. Tune сначала показал план с номерами шаблонов, план поправили (шаблоны 49, 59, 107/108, 81, 130/131 и пропорции фонов), потом собрали.",
+    tune:[
+      {img:"img/tune-c03b-s1.jpg", match:"прогон 1 слайд 1 · Андрей 2"},
+      {img:"img/tune-c03b-s2.jpg", match:"Андрей 3"},
+      {img:"img/tune-c03b-s3.jpg", match:"прогон 1 слайд 3"},
+      {img:"img/tune-c03b-s4.jpg", match:"прогон 1 слайд 4 · Андрей 6"},
+      {img:"img/tune-c03b-s5.jpg", match:"прогон 1 слайд 5 · Андрей 7–9"}
+    ],
+    refs:[
+      {name:"Прогон 1 (без плана)", imgs: range(5, i => ({img:`img/tune-c03-s${i}.jpg`, cap:`Прогон 1, слайд ${i}`}))},
+      {name:"Эталон Андрея", imgs: range(9, i => ({img:`img/ref-c03-andrey-${i}.jpg`, cap:`Андрей, слайд ${andreyN(i)}`}))}
+    ]
+  },
+  {
+    id:"c02", title:"02 · Текст → слайд",
+    input:"Текст одного слайда: «Две системы, два типа внимания», Канеман.",
+    tune:[{img:"img/tune-c02-s1.jpg", match:"агент 1"}],
+    refs:[{name:"Старый агент (Claude Code)", imgs:[{img:"img/ref-c02-agent-1.jpg", cap:"Агент, слайд 1"}]}]
+  },
+  {id:"c04", title:"04 · Бриф + расшифровка → 5 слайдов", input:"Бриф вебинара «ИИ для выступлений» и фрагмент 10:02–17:19.", tune:[], refs:[]},
+  {id:"c01", title:"01 · Редизайн в стиль бюро", input:"Текст 72 слайдов «Воркшоп 2. Структура выступления».", tune:[], refs:[]}
+];
+
+const layerName = id => (LAYERS.find(l => l.id === id) || {name:"Ок"}).name;
+const sevName = id => (SEVS.find(s => s.id === id) || {name:""}).name;
+const caseById = id => CASES.find(c => c.id === id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+let notes = [];          // [{id, case, slide, layer, sev, seen, should, ts}]
+let db = null, notesCol = null, readOnly = false;
+const formSyncs = [];
+
+/* ---------- guide ---------- */
+const lg = document.getElementById("layerGuide");
+LAYERS.forEach(l => {
+  const r = el("div","row");
+  r.append(el("strong",null,l.name), el("span",null,l.what), el("span","who",l.who));
+  lg.append(r);
+});
+const sg = document.getElementById("sevGuide");
+SEVS.forEach(s => { const c = el("span","chip "+s.id, `${s.name} — ${s.what}`); sg.append(c); });
+
+/* ---------- lightbox ---------- */
+function openLightbox(src, alt){
+  const lb = el("div","lightbox"); lb.setAttribute("role","dialog"); lb.setAttribute("aria-label", alt);
+  const im = el("img"); im.src = src; im.alt = alt; lb.append(im);
+  const close = () => { lb.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  lb.addEventListener("click", close); document.addEventListener("keydown", onKey);
+  document.body.append(lb);
+}
+function zoomable(img, alt){
+  img.alt = alt; img.tabIndex = 0; img.loading = "lazy";
+  img.addEventListener("click", () => openLightbox(img.src, alt));
+  img.addEventListener("keydown", e => { if (e.key === "Enter") openLightbox(img.src, alt); });
+}
+
+function toast(msg){
+  const t = el("div","toast",msg); t.setAttribute("role","status"); document.body.append(t);
+  setTimeout(() => t.remove(), 2200);
+}
+
+/* ---------- cases ---------- */
+const casesRoot = document.getElementById("cases");
+const slideNotesEls = {};   // key "c03-1" -> container
+
+CASES.forEach(c => {
+  const sec = el("section","case"); sec.id = c.id;
+  const head = el("div","casehead");
+  head.append(el("h2",null,c.title), el("p","status",c.input));
+  sec.append(head);
+
+  if (!c.tune.length){
+    sec.append(el("p","waiting","Этот кейс в Tune ещё не прогоняли."));
+    casesRoot.append(sec); return;
+  }
+
+  const grid = el("div","slides");
+  c.tune.forEach((s, idx) => {
+    const n = idx + 1, key = `${c.id}-${n}`;
+    const card = el("article","slide");
+    const img = el("img"); img.src = s.img; zoomable(img, `${c.title}: слайд Tune ${n}`);
+    const body = el("div","body");
+    const top = el("div","top");
+    top.append(el("h3",null,`Слайд ${n}`), el("span","match",`сравнить: ${s.match}`));
+    const list = el("div","notes"); slideNotesEls[key] = list;
+    body.append(top, list, buildForm(c.id, n));
+    card.append(img, body);
+    grid.append(card);
+  });
+  sec.append(grid);
+
+  if (c.refs.length){
+    const d = el("details","refs");
+    d.append(el("summary",null,"С чем сравнивать"));
+    c.refs.forEach(g => {
+      const grp = el("div","refgroup");
+      grp.append(el("h3",null,g.name));
+      const rg = el("div","refgrid");
+      g.imgs.forEach(r => {
+        const f = el("figure"); const im = el("img"); im.src = r.img; zoomable(im, r.cap);
+        f.append(im, el("figcaption",null,r.cap)); rg.append(f);
+      });
+      grp.append(rg); d.append(grp);
+    });
+    sec.append(d);
+  }
+  casesRoot.append(sec);
+});
+
+function buildForm(caseId, slide){
+  const wrap = el("div","form");
+  let layer = null, sev = null;
+  const lp = el("div","pick"); lp.setAttribute("role","group"); lp.setAttribute("aria-label","Слой");
+  const sp = el("div","pick"); sp.setAttribute("role","group"); sp.setAttribute("aria-label","Важность");
+  const mk = (box, items, set) => items.forEach(it => {
+    const b = el("button",null,it.name); b.type = "button"; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", () => { box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); set(it.id); sync(); });
+    box.append(b);
+  });
+  mk(lp, LAYERS, v => layer = v);
+  mk(sp, SEVS, v => sev = v);
+  const seen = el("textarea"); seen.id = `seen-${caseId}-${slide}`; seen.placeholder = "Вижу: что на слайде не так"; seen.rows = 2;
+  const should = el("textarea"); should.id = `should-${caseId}-${slide}`; should.placeholder = "Должно быть: как правильно (можно «как у Андрея, слайд 4»)"; should.rows = 2;
+  const actions = el("div","actions");
+  const save = el("button","primary","Добавить замечание"); save.type = "button"; save.disabled = true;
+  const ok = el("button",null,"Слайд ок"); ok.type = "button";
+  actions.append(save, ok);
+  const sync = () => { save.disabled = readOnly || !db || !layer || !sev || !seen.value.trim(); ok.disabled = readOnly || !db; };
+  seen.addEventListener("input", sync);
+  save.addEventListener("click", async () => {
+    save.disabled = true;
+    const okSaved = await addNote({case:caseId, slide, layer, sev, seen:seen.value.trim(), should:should.value.trim()});
+    if (okSaved){
+      seen.value = ""; should.value = ""; layer = sev = null;
+      wrap.querySelectorAll(".pick button").forEach(x => x.setAttribute("aria-pressed","false"));
+    }
+    sync();
+  });
+  ok.addEventListener("click", () => addNote({case:caseId, slide, layer:"ok", sev:"ok", seen:"", should:""}));
+  wrap.append(el("span","label","Слой"), lp, el("span","label","Важность"), sp, seen, should, actions);
+  formSyncs.push(sync);
+  sync();
+  return wrap;
+}
+function syncForms(){ formSyncs.forEach(f => f()); }
+
+/* ---------- render notes + summary ---------- */
+function render(){
+  Object.values(slideNotesEls).forEach(x => x.replaceChildren());
+  [...notes].sort((a,b) => (a.ts||0) - (b.ts||0)).forEach(n => {
+    const box = slideNotesEls[`${n.case}-${n.slide}`]; if (!box) return;
+    const item = el("div","note");
+    const meta = el("div","meta");
+    if (n.layer === "ok") meta.append(el("span","chip ok","Слайд ок"));
+    else meta.append(el("span","chip layer",layerName(n.layer)), el("span","chip "+n.sev,sevName(n.sev)));
+    if (!readOnly && db){
+      const del = el("button","ghost del","Удалить"); del.type = "button";
+      del.setAttribute("aria-label","Удалить замечание");
+      del.addEventListener("click", () => removeNote(n.id));
+      meta.append(del);
+    }
+    item.append(meta);
+    if (n.seen){ const p = el("p"); p.append(el("span","k","Вижу: "), document.createTextNode(n.seen)); item.append(p); }
+    if (n.should){ const p = el("p"); p.append(el("span","k","Должно быть: "), document.createTextNode(n.should)); item.append(p); }
+    box.append(item);
+  });
+  renderSummary();
+}
+
+function renderSummary(){
+  const t = document.getElementById("sumTable"); t.replaceChildren();
+  const thead = el("thead"); const hr = el("tr");
+  hr.append(el("th",null,"Слой"), ...SEVS.map(s => el("th",null,s.name)), el("th",null,"Всего"), el("th",null,"Кто чинит"));
+  thead.append(hr); t.append(thead);
+  const tb = el("tbody");
+  const real = notes.filter(n => n.layer !== "ok");
+  const cell = v => { const td = el("td","n"+(v?"":" zero"), String(v)); return td; };
+  LAYERS.forEach(l => {
+    const tr = el("tr"); const mine = real.filter(n => n.layer === l.id);
+    tr.append(el("td",null,l.name), ...SEVS.map(s => cell(mine.filter(n => n.sev === s.id).length)), cell(mine.length), el("td","status",l.who));
+    tb.append(tr);
+  });
+  const tot = el("tr","total");
+  tot.append(el("td",null,"Итого"), ...SEVS.map(s => cell(real.filter(n => n.sev === s.id).length)), cell(real.length), el("td","status",""));
+  tb.append(tot);
+  const totalSlides = CASES.reduce((a,c) => a + c.tune.length, 0);
+  const okSlides = new Set(notes.filter(n => n.layer === "ok").map(n => `${n.case}-${n.slide}`)).size;
+  const touched = new Set(notes.map(n => `${n.case}-${n.slide}`)).size;
+  const info = el("tr"); const td = el("td","status",`Размечено слайдов: ${touched} из ${totalSlides} · без замечаний: ${okSlides}`); td.colSpan = SEVS.length + 4; info.append(td); tb.append(info);
+  t.append(tb);
+}
+
+/* ---------- copy ---------- */
+function notesText(filterLayer){
+  const real = notes.filter(n => n.layer !== "ok" && (!filterLayer || n.layer === filterLayer));
+  if (!real.length) return "";
+  const order = {blocker:0, fix:1, minor:2};
+  const out = [];
+  LAYERS.filter(l => !filterLayer || l.id === filterLayer).forEach(l => {
+    const mine = real.filter(n => n.layer === l.id).sort((a,b) => order[a.sev] - order[b.sev]);
+    if (!mine.length) return;
+    out.push(`${l.name} (${mine.length}) — ${l.who}`);
+    mine.forEach(n => {
+      const c = caseById(n.case);
+      let line = `• ${c ? c.title.split(" · ")[0] : n.case}, слайд ${n.slide} [${sevName(n.sev)}]: ${n.seen}`;
+      if (n.should) line += ` → ${n.should}`;
+      out.push(line);
+    });
+    out.push("");
+  });
+  return out.join("\n").trim();
+}
+async function copyText(text, emptyMsg){
+  if (!text){ toast(emptyMsg); return; }
+  try { await navigator.clipboard.writeText(text); toast("Скопировано"); }
+  catch { const ta = el("textarea"); ta.value = text; ta.style.minHeight = "200px"; document.querySelector(".summary").append(ta); ta.select(); toast("Не удалось скопировать — текст выделен ниже сводки"); }
+}
+document.getElementById("copyAll").addEventListener("click", () => copyText(notesText(null), "Замечаний пока нет"));
+document.getElementById("copyVanya").addEventListener("click", () => {
+  const t = notesText("render");
+  copyText(t ? "Замечания по вёрстке в Tune (спейс презентаций Глагола):\n\n" + t : "", "Замечаний по вёрстке пока нет");
+});
+
+/* ---------- db ---------- */
+const statusEl = document.getElementById("dbStatus");
+function setStatus(msg, warn){ statusEl.textContent = msg; statusEl.className = "status" + (warn ? " warn" : ""); }
+
+async function addNote(n){
+  if (!notesCol) return false;
+  try { await notesCol.add({...n, ts: Date.now()}); return true; }
+  catch (e) {
+    if (e && e.code === "invalid_argument"){ readOnly = true; setStatus("У тебя доступ только на просмотр — замечания не сохраняются.", true); syncForms(); render(); }
+    else if (e && e.code === "quota_exceeded") toast("Хранилище переполнено — удали лишние замечания.");
+    else toast("Не сохранилось. Попробуй ещё раз через минуту.");
+    return false;
+  }
+}
+async function removeNote(id){
+  try { await notesCol.doc(id).delete(); } catch { toast("Не удалилось. Попробуй ещё раз."); }
+}
+
+(async () => {
+  if (Array.isArray(window.STATIC_NOTES)){
+    readOnly = true;
+    document.documentElement.classList.add("static");
+    notes = window.STATIC_NOTES.map((n, i) => ({id: n.id || "s" + i, ...n}));
+    setStatus(`Срез на ${window.STATIC_DATE || ""}. Замечаний: ${notes.filter(n => n.layer !== "ok").length}.`);
+    syncForms(); render(); return;
+  }
+  render();
+  db = await (window.claude?.use ? window.claude.use("db") : null);
+  if (!db){ setStatus("Сохранение недоступно в этом просмотре: замечания можно читать, но не добавлять.", true); syncForms(); return; }
+  notesCol = db.collection("notes");
+  const timer = setTimeout(() => setStatus("Сохранённые замечания пока не загрузились. Проверь соединение.", true), 10000);
+  notesCol.onSnapshot(snap => {
+    notes = snap.docs.map(d => ({id: d.id, ...d.data()}));
+    if (!snap.metadata.fromCache){ clearTimeout(timer); setStatus(notes.length ? `Сохранено замечаний: ${notes.filter(n => n.layer !== "ok").length}` : "Замечаний пока нет. Начни со слайда 1 кейса 03."); }
+    render();
+  }, err => {
+    clearTimeout(timer);
+    setStatus(err && err.code === "revoked" ? "Доступ к сохранению закрыт." : "Сохранение отключилось. Обнови страницу.", true);
+  });
+  syncForms();
+})();
+</script>
+</body></html>
